@@ -13,7 +13,7 @@ SECTIONS
 {
     .isr_vector :
     {
-        . = ALIGN(128);
+        . = ALIGN(256);
         KEEP(*(.isr_vector))
     } > FLASH
 
@@ -30,9 +30,28 @@ SECTIONS
         _etext = .;
     } > FLASH
 
+    .preinit_array :
+    {
+        . = ALIGN(4);
+        PROVIDE_HIDDEN(__preinit_array_start = .);
+        KEEP(*(.preinit_array*))
+        PROVIDE_HIDDEN(__preinit_array_end = .);
+    } > FLASH
+
+    .init_array :
+    {
+        . = ALIGN(4);
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*)))
+        KEEP(*(.init_array))
+        PROVIDE_HIDDEN(__init_array_end = .);
+    } > FLASH
+
     .ARM.exidx :
     {
+        __exidx_start = .;
         *(.ARM.exidx*)
+        __exidx_end = .;
     } > FLASH
 
     _sidata = LOADADDR(.data);

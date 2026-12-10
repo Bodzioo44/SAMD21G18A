@@ -1,10 +1,9 @@
-
 .syntax unified
 .cpu cortex-m0plus
 .thumb
 
 .section .isr_vector, "a", %progbits
-.align 7
+.align 8
 
 .global g_pfnVectors
 .type g_pfnVectors, %object
